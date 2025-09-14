@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🚚 拉货任务调度系统</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container" id="app">
+    <!-- 登录区域 -->
+    <div id="login-section" class="section">
+      <h1>🚚 拉货任务系统</h1>
+      <div class="card">
+        <h3>请选择身份</h3>
+        <div class="button-group">
+          <button onclick="showLogin('driver')">我是司机</button>
+          <button onclick="showLogin('admin')">管理员</button>
+        </div>
+
+        <div id="driver-login" style="display:none; margin-top:20px;">
+          <input type="text" id="driver-name" placeholder="输入你的姓名" />
+          <button onclick="loginAsDriver()">登录查看任务</button>
+        </div>
+
+        <div id="admin-login" style="display:none; margin-top:20px;">
+          <input type="password" id="admin-password" placeholder="管理员密码 (默认: admin)" />
+          <button onclick="loginAsAdmin()">登录管理</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 司机任务视图 -->
+    <div id="driver-view" class="section" style="display:none;">
+      <h2>👨‍✈️ 司机：<span id="current-driver-name"></span></h2>
+      <button onclick="logout()">退出</button>
+      <div id="driver-tasks"></div>
+      <div id="no-tasks" style="display:none; margin-top:20px; color:#888;">暂无分配给您的任务</div>
+    </div>
+
+    <!-- 管理员视图 -->
+    <div id="admin-view" class="section" style="display:none;">
+      <h2>🛠️ 管理员面板</h2>
+      <button onclick="logout()">退出</button>
+
+      <div class="card" style="margin-top:20px;">
+        <h3>➕ 添加新任务</h3>
+        <div class="form-group">
+          <label>司机姓名：</label>
+          <input type="text" id="task-driver" placeholder="如：张三" required />
+        </div>
+        <div class="form-group">
+          <label>任务名称：</label>
+          <input type="text" id="task-name" placeholder="如：北京朝阳线" required />
+        </div>
+        <div class="form-group">
+          <label>日期：</label>
+          <input type="date" id="task-date" required />
+        </div>
+
+        <h4>📦 装货点（按顺序添加）</h4>
+        <div id="pickup-container">
+          <div class="location-item">
+            <input type="text" placeholder="装货点名称" class="pickup-name" />
+            <input type="text" placeholder="联系人" class="pickup-contact" />
+            <input type="time" class="pickup-time" />
+          </div>
+        </div>
+        <button type="button" onclick="addPickupField()">+ 添加装货点</button>
+
+        <h4>🏁 卸货点（按顺序添加）</h4>
+        <div id="dropoff-container">
+          <div class="location-item">
+            <input type="text" placeholder="卸货点名称" class="dropoff-name" />
+            <input type="text" placeholder="联系人" class="dropoff-contact" />
+            <input type="time" class="dropoff-time" />
+          </div>
+        </div>
+        <button type="button" onclick="addDropoffField()">+ 添加卸货点</button>
+
+        <button onclick="saveTask()" style="margin-top:20px; background:#007bff;">💾 保存任务</button>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <h3>📋 所有任务（可删除）</h3>
+        <div id="all-tasks-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
